@@ -72,5 +72,12 @@ seed() {
 }
 seed &
 
+# Embedded Elasticsearch refuses to run as root ("can not run
+# elasticsearch as root", proven in e2e), but Railway mounts the
+# volume root-owned. Chown the volume dirs once, then drop to the
+# upstream sonarqube user (uid 1000) for the JVMs.
+if [ "$(stat -c %U /data/data)" != "sonarqube" ]; then
+    chown -R sonarqube:root /data/data /data/extensions /data/logs /data/temp
+fi
 cd /opt/sonarqube
-exec /opt/java/openjdk/bin/java -jar lib/sonarqube.jar -Dsonar.log.console=true
+exec runuser -u sonarqube -- /opt/java/openjdk/bin/java -jar lib/sonarqube.jar -Dsonar.log.console=true

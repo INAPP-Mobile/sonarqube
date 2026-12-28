@@ -22,7 +22,9 @@
 # - State: PostgreSQL companion (projects, issues, users) plus one
 #   /data volume holding data/extensions/logs/temp via symlinks
 #   from /opt/sonarqube (Railway allows one volume per service and
-#   mounts it root-owned, so the wrapper runs as root).
+#   mounts it root-owned). The entrypoint starts as root to chown
+#   the volume, then drops to the upstream sonarqube user — the
+#   embedded Elasticsearch refuses to run as root.
 # - First boot seeds the admin account: upstream ships admin/admin
 #   and forces a change on first login. The entrypoint changes it
 #   to the generated ADMIN_PASSWORD via the API once the server is
