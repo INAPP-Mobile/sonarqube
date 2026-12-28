@@ -1,0 +1,22 @@
+{
+  "ADMIN_PASSWORD": {
+    "defaultValue": "${{secret(24)}}",
+    "description": "Password for the built-in admin account. Generated once and seeded on first boot — read it from the sonarqube service Variables tab and log in as admin.",
+    "isOptional": false
+  },
+  "PG_HOST": {
+    "defaultValue": "${{postgres.RAILWAY_PRIVATE_DOMAIN}}",
+    "description": "PostgreSQL host. Auto-wired over the private network.",
+    "isOptional": false
+  },
+  "PG_PASSWORD": {
+    "defaultValue": "${{postgres.POSTGRES_PASSWORD}}",
+    "description": "PostgreSQL password. Auto-wired from the companion service.",
+    "isOptional": false
+  },
+  "RAILWAY_HEALTHCHECK_TIMEOUT_SEC": {
+    "defaultValue": "1800",
+    "description": "First boot takes several minutes; keep 1800 or the first deployment fails its healthcheck.",
+    "isOptional": false
+  }
+}
