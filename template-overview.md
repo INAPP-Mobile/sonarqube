@@ -59,4 +59,4 @@ SonarQube needs PostgreSQL (included as a companion service) and a scanner in yo
 - Back up the Postgres volume and the `/data` volume together
 - First analysis requires a scanner run from CI or your machine (token generated in the UI)
 
-Upstream: [SonarSource/sonarqube](https://github.com/SonarSource/sonarqube) · [docs.sonarsource.com](https://docs.sonarsource.com/sonarqube-community-build/) · LGPL-3.0. Screenshot: this template's e2e deployment.
+Upstream: [SonarSource/sonarqube](https://github.com/SonarSource/sonarqube) · [docs.sonarsource.com](https://docs.sonarsource.com/sonarqube-community-build/) · LGPL-3.0. Screenshot: SonarSource (upstream product page).

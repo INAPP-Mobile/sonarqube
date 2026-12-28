@@ -52,4 +52,4 @@ Upstream `SONAR_*` settings (JVM heap via `SONAR_WEB_JAVAOPTS` / `SONAR_CE_JAVAO
 - **Upgrades:** the image is digest-pinned. To upgrade, point the Dockerfile at a newer Community Build digest and redeploy; SonarQube migrates the database on boot (take a backup first, and note the maintenance page while it migrates).
 - Community Build is LGPL-3.0. Branch/PR analysis and some languages are Developer Edition features upstream; this template ships the free Community Build.
 
-Upstream: [SonarSource/sonarqube](https://github.com/SonarSource/sonarqube) · [docs.sonarsource.com](https://docs.sonarsource.com/sonarqube-community-build/) · LGPL-3.0.
+Screenshot: SonarSource (upstream product page). Upstream: [SonarSource/sonarqube](https://github.com/SonarSource/sonarqube) · [docs.sonarsource.com](https://docs.sonarsource.com/sonarqube-community-build/) · LGPL-3.0.
