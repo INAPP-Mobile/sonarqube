@@ -23,6 +23,7 @@ export SONAR_JDBC_USERNAME="sonarqube"
 export SONAR_JDBC_PASSWORD="${PG_PASSWORD:-}"
 export SONAR_ES_BOOTSTRAP_CHECKS_DISABLE="true"
 
+echo "[railway] entrypoint: port=${SONAR_WEB_PORT} pg_host=${PG_HOST:-postgres}"
 mkdir -p /data/data /data/extensions /data/logs /data/temp
 for d in data extensions logs temp; do
     if [ ! -L "/opt/sonarqube/$d" ]; then
@@ -33,8 +34,8 @@ done
 
 # Wait for Postgres (private network, IPv6) before starting the JVMs.
 for i in $(seq 1 60); do
-    if (exec 3<>"/dev/tcp/${PG_HOST:-postgres}/5432") 2>/dev/null; then
-        exec 3>&- 3<&-
+    if timeout 3 bash -c "exec 3<>/dev/tcp/${PG_HOST:-postgres}/5432" 2>/dev/null; then
+        echo "[railway] postgres reachable"
         break
     fi
     sleep 2
@@ -80,4 +81,5 @@ if [ "$(stat -c %U /data/data)" != "sonarqube" ]; then
     chown -R sonarqube:root /data/data /data/extensions /data/logs /data/temp
 fi
 cd /opt/sonarqube
-exec runuser -u sonarqube -- /opt/java/openjdk/bin/java -jar lib/sonarqube.jar -Dsonar.log.console=true
+echo "[railway] starting SonarQube as sonarqube user"
+exec setpriv --reuid=sonarqube --regid=root --clear-groups /opt/java/openjdk/bin/java -jar lib/sonarqube.jar -Dsonar.log.console=true
