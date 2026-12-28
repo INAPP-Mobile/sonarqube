@@ -1,6 +1,6 @@
 {
   "ADMIN_PASSWORD": {
-    "defaultValue": "${{secret(24)}}",
+    "defaultValue": "Aa1!${{secret(20)}}",
     "description": "Password for the built-in admin account. Generated once and seeded on first boot — read it from the sonarqube service Variables tab and log in as admin.",
     "isOptional": false
   },

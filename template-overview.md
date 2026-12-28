@@ -11,7 +11,7 @@ What gets deployed:
 - **sonarqube** — official upstream image (Community Build 26.12, digest-pinned), public domain, `/data` volume for the search index, extensions and logs
 - **postgres** — PostgreSQL 16 companion on a volume, private-network only
 
-**First boot takes several minutes** while the schema and search index are created on the empty database — expected, not a failure. Then open your URL and log in as `admin` with the generated `ADMIN_PASSWORD` from the sonarqube service's Variables tab. No setup wizard, and the shipped upstream `admin`/`admin` default never stays live.
+**First boot takes several minutes** while the schema and search index are created on the empty database — expected, not a failure. Then open your URL and log in as `admin` with the generated `ADMIN_PASSWORD` from the sonarqube service's Variables tab (the `Aa1!` prefix is part of the password — SonarQube's policy requires upper/lower/digit/special, which a bare generated secret cannot guarantee). No setup wizard, and the shipped upstream `admin`/`admin` default never stays live.
 
 ## About Hosting
 

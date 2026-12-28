@@ -15,7 +15,7 @@ Zero-field deploy: every secret is generated and the database is auto-wired. **F
 
 ## First login
 
-Open your Railway URL and log in as **`admin`** with the generated **`ADMIN_PASSWORD`** from the sonarqube service's Variables tab. The shipped upstream default (`admin`/`admin`) is changed to that generated password automatically on first boot, and authentication is forced on, so projects are private by default. There is no setup wizard.
+Open your Railway URL and log in as **`admin`** with the generated **`ADMIN_PASSWORD`** from the sonarqube service's Variables tab (the `Aa1!` prefix is part of the password — SonarQube's policy requires upper/lower/digit/special, which a bare generated secret cannot guarantee). The shipped upstream default (`admin`/`admin`) is changed to that generated password automatically on first boot, and authentication is forced on, so projects are private by default. There is no setup wizard.
 
 ## Analyze your first project
 

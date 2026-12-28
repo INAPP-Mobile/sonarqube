@@ -2,7 +2,7 @@
   "sonarqube": {
     "ADMIN_PASSWORD": {
       "description": "Password for the built-in admin account. Generated once and seeded on first boot — read it from the sonarqube service Variables tab and log in as admin. Changing it here after first boot does not change the account password (change it in SonarQube instead).",
-      "value": "${{secret(24)}}"
+      "value": "Aa1!${{secret(20)}}"
     },
     "PG_HOST": {
       "description": "PostgreSQL host. Auto-wired over the private network.",

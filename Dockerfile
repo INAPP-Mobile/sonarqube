@@ -27,7 +27,9 @@
 #   embedded Elasticsearch refuses to run as root.
 # - First boot seeds the admin account: upstream ships admin/admin
 #   and forces a change on first login. The entrypoint changes it
-#   to the generated ADMIN_PASSWORD via the API once the server is
+#   to the generated ADMIN_PASSWORD (Aa1! + secret(20): SonarQube's
+#   password policy requires upper/lower/digit/special, which a bare
+#   generated secret cannot guarantee) via the API once the server is
 #   UP, turns on forceAuthentication (private by default) and sets
 #   the server base URL from the Railway domain. No shared default
 #   credential ever stays live.
