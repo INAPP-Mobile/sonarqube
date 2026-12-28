@@ -1,6 +1,6 @@
 # Deploy and Host SonarQube on Railway
 
-[![Deploy on Railway](https://railway.app/button.svg)](https://railway.com/deploy/sonarqube?utm_campaign=sonarqube)
+[![Deploy on Railway](https://railway.app/button.svg)](https://railway.com/deploy/sonarqube-1?utm_campaign=sonarqube)
 
 ![SonarQube projects dashboard](https://raw.githubusercontent.com/INAPP-Mobile/sonarqube/main/assets/screenshot.png)
 

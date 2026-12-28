@@ -2,7 +2,7 @@
 
 Self-hosted [SonarQube](https://github.com/SonarSource/sonarqube) Community Build on Railway: continuous code inspection for bugs, vulnerabilities, code smells, coverage and quality gates across 30+ languages — fed by the SonarScanner in your CI, with results, history and gates in your own instance instead of a per-seat SaaS.
 
-[![Deploy on Railway](https://railway.app/button.svg)](https://railway.com/deploy/sonarqube?utm_campaign=sonarqube)
+[![Deploy on Railway](https://railway.app/button.svg)](https://railway.com/deploy/sonarqube-1?utm_campaign=sonarqube)
 
 ![SonarQube projects dashboard](assets/screenshot.png)
 
